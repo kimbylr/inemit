@@ -1,3 +1,10 @@
+# [2.17.0](https://github.com/kimbylr/inemit/compare/v2.16.2...v2.17.0) (2026-09-19)
+
+
+### Features
+
+* Display items in table in edit mode ([cf4eb65](https://github.com/kimbylr/inemit/commit/cf4eb6520e87dbe4751bc8e4a4968ed2fc79b143))
+
 ## [2.16.2](https://github.com/kimbylr/inemit/compare/v2.16.1...v2.16.2) (2026-09-13)
 
 
