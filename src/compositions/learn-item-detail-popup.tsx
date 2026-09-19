@@ -16,7 +16,7 @@ type Props = {
   item: LearnItemEditFields & { id: string };
   listId: string;
   onClose: (item?: LearnItemEditFields) => void;
-  onItemDeleted: () => void;
+  onItemDeleted?: () => void;
 };
 
 export const LearnItemDetailPopup: FC<Props> = ({ item, listId, onClose, onItemDeleted }) => {
@@ -50,7 +50,7 @@ export const LearnItemDetailPopup: FC<Props> = ({ item, listId, onClose, onItemD
     try {
       await deleteItem({ listId, itemId: item.id });
       onClose();
-      onItemDeleted();
+      onItemDeleted?.();
     } catch (error) {
       setSaving(false);
       alert('Löschen hat nicht geklappt. Bitte nochmals versuchen.');

@@ -6,7 +6,7 @@ const normalise = (solution: string): string =>
     .toLowerCase()
     .replace(/[.…?!]/g, '');
 
-export const markDoublets = (items: LearnItem[]): LearnItem[] => {
+export const markDoublets = <A extends LearnItem>(items: A[]): A[] => {
   const arr = items.map(({ solution }, index) => ({
     solution: normalise(solution),
     index,

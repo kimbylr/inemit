@@ -88,10 +88,10 @@ export const ListOverview: FC<Props> = ({ list }) => {
       </StatisticsWrapper>
 
       {flaggedItems.length > 0 && (
-        <div className="mt-12">
+        <section className="mt-12">
           <h2 className="flex gap-3 items-center">Markiert</h2>
           <EditableItemsList listId={list.id} canAdd={false} items={flaggedItems} />
-        </div>
+        </section>
       )}
 
       <section className="mt-12">

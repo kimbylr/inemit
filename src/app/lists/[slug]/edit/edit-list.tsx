@@ -1,12 +1,10 @@
 'use client';
 
-import { EditableItem } from '@/components/editable-item';
+import { ItemsTable } from '@/components/items-table';
 import { EditableItemsList } from '@/compositions/editable-items-list';
 import { ImportPopup } from '@/compositions/import-popup';
 import { Button } from '@/elements/button';
 import { Checkbox } from '@/elements/checkbox';
-import { IconAdd } from '@/elements/icons/add';
-import { IconFlag } from '@/elements/icons/flag';
 import { IconImport } from '@/elements/icons/import';
 import { LinkButton } from '@/elements/link-button';
 import { TextField } from '@/elements/text-field';
@@ -44,15 +42,8 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
         .
       </p>
       <div className="mb-8 flex gap-4">
-        <Button
-          primary
-          onClick={() => Array.from(document.querySelectorAll('input')).at(-2)?.focus()}
-        >
-          <IconAdd className="h-4 w-4" />
-          Erfassen
-        </Button>
         <Button onClick={() => setShowImport(true)}>
-          <IconImport className="h-4 w-4" /> Import…
+          <IconImport className="h-4 w-4" /> Importieren …
         </Button>
         {showImport && (
           <ImportPopup
@@ -66,63 +57,65 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
         )}
       </div>
       <Explainer />
+
       {flaggedItems.length > 0 && (
-        <>
-          <h2 className="flex items-center gap-2 mb-2">
-            Markiert
-            <IconFlag className="h-4" />
-          </h2>
-          <ul>
-            {flaggedItems.map((item, index) => (
-              <li
-                key={item.id}
-                className="border-t-4 border-dotted border-gray-85 pt-4 pb-1 last:border-b-4"
-              >
-                <EditableItem item={item} index={index + 1} listId={list.id} />
-              </li>
-            ))}
-          </ul>
-          <h2 className="relative top-8">Alle</h2>
-        </>
+        <section className="mt-12">
+          <h2 className="flex gap-3 items-center">Markiert</h2>
+          <EditableItemsList listId={list.id} canAdd={false} items={flaggedItems} />
+        </section>
       )}
 
-      <div
-        id="sticky-search-container"
-        className={classNames(
-          'sticky top-2 xs:top-0 mt-8 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
-          isSticky &&
-            'max-xs:bg-white/60 max-xs:-mx-[17px] max-xs:px-4 max-xs:rounded-full max-xs:flex max-xs:items-center max-xs:backdrop-blur-lg max-xs:border max-xs:border-gray-85',
-        )}
-      >
-        <div className="flex gap-4 items-center">
-          <TextField
-            small
-            value={search}
-            placeholder="Suchen…"
-            onChange={(e) => setSearch(e.target.value)}
-            className="!max-w-44"
-            type="search"
-          />
-          <Checkbox checked={showDoublets} onCheck={() => setShowDoublets((s) => !s)}>
-            Doppelte<span className="hidden sm:inline"> anzeigen</span>
-          </Checkbox>
-          {isSticky && (
-            <>
-              <div className="grow" />
-              <div className="max-[540px]:hidden">
-                <ListActions slug={list.slug} small />
-              </div>
-            </>
+      <section className="mt-12">
+        <h2>Hinzufügen</h2>
+        <EditableItemsList listId={list.id} />
+      </section>
+
+      <section>
+        <h2 className="relative top-8 border-b-4 border-dotted border-gray-85 mb-10">Alle</h2>
+
+        <div
+          id="sticky-search-container"
+          className={classNames(
+            'sticky top-2 xs:top-0 mt-8 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
+            isSticky &&
+              'max-xs:bg-white/60 max-xs:-mx-[17px] max-xs:px-4 max-xs:rounded-full max-xs:flex max-xs:items-center max-xs:backdrop-blur-lg max-xs:border max-xs:border-gray-85',
           )}
+        >
+          <div className="flex gap-4 items-center">
+            <TextField
+              small
+              value={search}
+              placeholder="Suchen…"
+              onChange={(e) => setSearch(e.target.value)}
+              onClear={() => setSearch('')}
+              className="!max-w-44"
+              type="search"
+              clearable
+            />
+            <Checkbox checked={showDoublets} onCheck={() => setShowDoublets((s) => !s)}>
+              Doppelte<span className="max-sm:hidden"> anzeigen</span>
+            </Checkbox>
+            {isSticky && (
+              <>
+                <div className="grow" />
+                <div className="max-[540px]:hidden">
+                  <ListActions slug={list.slug} small />
+                </div>
+              </>
+            )}
+          </div>
         </div>
-      </div>
-      <div className="sticky max-xs:hidden h-px w-full bg-gray-85 top-14 z-10" />
-      <div className="relative h-px w-full -top-px z-20 bg-gray-95" />
-      <EditableItemsList
-        items={list.items}
-        listId={list.id}
-        filterBy={{ doublets: showDoublets, search }}
-      />
+        <div className="sticky max-xs:hidden h-px w-full bg-gray-85 top-14 z-10" />
+        <div className="relative h-px w-full -top-px z-20 bg-gray-95" />
+
+        <section className="mt-4">
+          <ItemsTable
+            items={list.items}
+            listId={list.id}
+            filterBy={{ doublets: showDoublets, search }}
+          />
+        </section>
+      </section>
     </>
   );
 };

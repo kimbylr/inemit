@@ -154,3 +154,11 @@ input[type='search']::-webkit-search-results-button,
 input[type='search']::-webkit-search-results-decoration {
   display: none;
 }
+
+th {
+  @apply text-left font-bold;
+}
+th,
+td {
+  @apply pr-3 last:pr-0 py-1 align-top text-xs+;
+}
