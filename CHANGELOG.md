@@ -1,3 +1,12 @@
+## [2.17.1](https://github.com/kimbylr/inemit/compare/v2.17.0...v2.17.1) (2026-12-11)
+
+
+### Bug Fixes
+
+* Add key to image (learn mode) ([4bf5c7a](https://github.com/kimbylr/inemit/commit/4bf5c7aee0c0962f9fd2475f618f2c9788507b91))
+* First due after 8h ([87c2bce](https://github.com/kimbylr/inemit/commit/87c2bcec73c034ad89c39ebf813cb6c458a980d2))
+* Set background-color to grey ([2f60831](https://github.com/kimbylr/inemit/commit/2f60831b921850066e99ac58f70667422064a6b7))
+
 # [2.17.0](https://github.com/kimbylr/inemit/compare/v2.16.2...v2.17.0) (2026-09-19)
 
 
