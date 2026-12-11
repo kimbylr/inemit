@@ -1,3 +1,10 @@
+## [2.17.2](https://github.com/kimbylr/inemit/compare/v2.17.1...v2.17.2) (2026-12-11)
+
+
+### Bug Fixes
+
+* Disable useEffect lint rule ([ba6efd5](https://github.com/kimbylr/inemit/commit/ba6efd540a042d84de6ff2c75d1f0cecb20af518))
+
 ## [2.17.1](https://github.com/kimbylr/inemit/compare/v2.17.0...v2.17.1) (2026-12-11)
 
 
