@@ -45,10 +45,12 @@ export const ListOverviewSeach: FC<{ list: List }> = ({ list }) => {
     }
   };
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     search();
   }, [debouncedSearchTerm]); // eslint-disable-line react-hooks/exhaustive-deps
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     searchTerm === '' && setSearchResult(initialResult);
   }, [searchTerm]);
 

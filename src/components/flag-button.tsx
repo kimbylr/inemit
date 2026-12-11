@@ -29,6 +29,7 @@ export const FlagButton: FC<Props> = ({
   const id = useRef<string>('');
 
   useEffect(() => {
+    // eslint-disable-next-line react-hooks/set-state-in-effect
     setFlagged(initial);
     id.current = itemId;
   }, [listId, itemId, initial]);
