@@ -178,7 +178,7 @@ export const metadata = {
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
   <Auth0Provider>
     <html lang="de" className={workSans.variable}>
-      <body className="min-h-screen bg-primary-100">{children}</body>
+      <body className="min-h-screen bg-gray-95">{children}</body>
       <Script
         data-goatcounter="https://inemit.goatcounter.com/count"
         src="//gc.zgo.at/count.js"
