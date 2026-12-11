@@ -194,7 +194,7 @@ export const Learn: FC<{ list: List<'items'> }> = ({ list }) => {
               </span>
             )}
           </div>
-          {image && <LearnImage image={image} />}
+          {image && <LearnImage image={image} key={image.id} />}
         </div>
 
         <form
