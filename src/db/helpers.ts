@@ -176,9 +176,11 @@ export const getDue = (interval: number, blur = 0.2) => {
 
   return dayjs()
     .add(interval, 'day')
-    .add(randomOffset * interval * 24 * 60, 'minute')
+    .add(randomOffset * interval * 24, 'hours') // days are rounded to integers, hours aren't
     .toDate();
 };
+
+const INITIAL_DUE = 1 / 3; // 8h
 
 export const getInitialProgress = (stage: 1 | 2 | 3 = 1) => {
   const stages = {
@@ -187,7 +189,7 @@ export const getInitialProgress = (stage: 1 | 2 | 3 = 1) => {
     3: { stage: 3, interval: 15 },
   };
 
-  return new Progress({ due: getDue(1), ...stages[stage] });
+  return new Progress({ due: getDue(INITIAL_DUE), ...stages[stage] });
 };
 
 export const getLearnCount = (total: number) => {
