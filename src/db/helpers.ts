@@ -175,8 +175,7 @@ export const getDue = (interval: number, blur = 0.2) => {
   const randomOffset = Math.random() * blur * 2 - blur;
 
   return dayjs()
-    .add(interval, 'day')
-    .add(randomOffset * interval * 24, 'hours') // days are rounded to integers, hours aren't
+    .add((1 + randomOffset) * interval * 24, 'hours') // days are rounded to integers, hours aren't
     .toDate();
 };
 
