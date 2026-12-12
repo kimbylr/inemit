@@ -5,7 +5,7 @@ import { Hint } from '@/elements/hint';
 import { IconFlag } from '@/elements/icons/flag';
 import { IconSync } from '@/elements/icons/sync';
 import { classNames } from '@/helpers/class-names';
-import { FC, useEffect, useRef, useState } from 'react';
+import { FC, useState } from 'react';
 
 interface Props {
   flagged?: boolean;
@@ -26,13 +26,6 @@ export const FlagButton: FC<Props> = ({
 }) => {
   const [flagged, setFlagged] = useState(initial);
   const [loading, setLoading] = useState(false);
-  const id = useRef<string>('');
-
-  useEffect(() => {
-    // eslint-disable-next-line react-hooks/set-state-in-effect
-    setFlagged(initial);
-    id.current = itemId;
-  }, [listId, itemId, initial]);
 
   const toggleFlagged = async () => {
     if (loading) return;
@@ -41,12 +34,8 @@ export const FlagButton: FC<Props> = ({
     try {
       const item = await editItem({ listId, itemId, item: { flagged: !flagged } });
       if (!item) return;
-
-      // only change flagged state if still on screen (while learning)
-      if (id.current === item.id) {
-        onFlagged?.(!!item.flagged);
-        setFlagged(item.flagged);
-      }
+      onFlagged?.(!!item.flagged);
+      setFlagged(item.flagged);
     } catch (error) {
       console.log('Fehler beim Markieren');
     } finally {

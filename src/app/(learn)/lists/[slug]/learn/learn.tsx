@@ -134,6 +134,7 @@ export const Learn: FC<{ list: List<'items'> }> = ({ list }) => {
             onFlagged={(flagged) => dispatch({ type: LearnAction.FLAG, itemId, flagged })}
             listId={list.id}
             itemId={itemId}
+            key={itemId}
             // onDismissHint={showFlagHint && (() => onDismissHint(Hints.learningFlag))}
           />
         </span>
