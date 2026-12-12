@@ -1,3 +1,10 @@
+## [2.17.3](https://github.com/kimbylr/inemit/compare/v2.17.2...v2.17.3) (2026-12-12)
+
+
+### Bug Fixes
+
+* Set first due date correctly ([dc9f7a2](https://github.com/kimbylr/inemit/commit/dc9f7a259eb813eeb5a57b4e3f4b8dba39af4b95))
+
 ## [2.17.2](https://github.com/kimbylr/inemit/compare/v2.17.1...v2.17.2) (2026-12-11)
 
 
