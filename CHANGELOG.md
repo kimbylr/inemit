@@ -1,3 +1,10 @@
+## [2.18.1](https://github.com/kimbylr/inemit/compare/v2.18.0...v2.18.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* Update flag status after editing ([0fcbaca](https://github.com/kimbylr/inemit/commit/0fcbaca1a66e8b3b073d9914fb27dbd6dfefe269))
+
 # [2.18.0](https://github.com/kimbylr/inemit/compare/v2.17.3...v2.18.0) (2026-12-14)
 
 
