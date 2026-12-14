@@ -246,8 +246,8 @@ const Mastery: FC<{ progress: LearnItemProgress }> = ({
   const stageFactor = (stage - 1) / 3;
   const easinessFactor = (easiness - 1.3) / 1.2;
 
-  // bonuses (0–0.1/0.2)
-  const dueBonus = clamp(dayjs().diff(due, 'days', true), 0, 0.2) / 3000; // 1 month ≈ 0.01
+  // bonuses (0–0.1/0.5)
+  const dueBonus = clamp(dayjs().diff(due, 'days', true), 0, 0.5) / 3000; // 1 month ≈ 0.01
   const correctnessBonus =
     timesCorrect > 20 ? 0.1 : correctnessFactor / (timesCorrect > 10 ? 10 : 20);
 
