@@ -1,6 +1,6 @@
 {
   "name": "inemit",
-  "version": "2.19.1",
+  "version": "2.19.2",
   "scripts": {
     "dev": "next dev",
     "build": "next build",
