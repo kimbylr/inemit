@@ -3,25 +3,36 @@
 import { LearnItemDetailPopup } from '@/compositions/learn-item-detail-popup';
 import { editItem } from '@/db/actions';
 import { IconEdit } from '@/elements/icons/edit';
+import { classNames } from '@/helpers/class-names';
 import { markDoublets } from '@/helpers/mark-doublets';
+import { percent } from '@/helpers/math';
 import { onChooseImg } from '@/helpers/unsplash';
-import { LearnItem, UnsplashImage } from '@/types/types';
+import { LearnItem, LearnItemProgress, LearnItemWithProgress, UnsplashImage } from '@/types/types';
+import dayjs from 'dayjs';
 import { FC, useState } from 'react';
 import { ImagePicker } from './image-picker';
 
+import { IconItemEditSaved } from '@/elements/icons/item-edit-saved';
+import 'dayjs/locale/de';
+import relativeTime from 'dayjs/plugin/relativeTime';
+dayjs.extend(relativeTime);
+dayjs.locale('de');
+
 type Props = {
   listId: string;
-  items?: LearnItem[];
+  items?: LearnItemWithProgress[];
   filterBy?: {
     search?: string;
     doublets?: boolean;
   };
+  showStats: boolean;
 };
 
 export const ItemsTable: FC<Props> = ({
   listId,
   items = [],
   filterBy: { search, doublets } = {},
+  showStats,
 }) => {
   const [showDetail, setShowDetail] = useState<LearnItem | null>(null);
   const [showImagePicker, setShowImagePicker] = useState<LearnItem | null>(null);
@@ -50,18 +61,33 @@ export const ItemsTable: FC<Props> = ({
     <>
       <table className="w-full">
         <thead>
-          <tr>
-            <th />
-            <th>{/* <div className="w-11" /> */}</th>
-            <th className="4/5 sm:w-1/2 md:w-1/3">
-              <span className="max-sm:hidden">Vokabel</span>
-            </th>
-            <th className="w-2/5 md:w-1/3 max-sm:hidden">Abfrage</th>
-            <th className="w-1/5 max-md:hidden">Zusatz</th>
-            <th>
-              <div className="w-7" />
-            </th>
-          </tr>
+          {showStats ? (
+            <tr>
+              <th />
+              <th />
+              <th className="w-1/4">Vokabel</th>
+              <th className="w-1/4">Abfrage</th>
+              <th className="w-1/6">Zusatz</th>
+              <th className="w-1/6">Fortschritt</th>
+              <th className="w-1/6">Zeitplan</th>
+              <th>
+                <div className="w-7" />
+              </th>
+            </tr>
+          ) : (
+            <tr>
+              <th />
+              <th />
+              <th className="w-4/5 sm:w-1/2 md:w-1/3">
+                <span className="max-sm:hidden">Vokabel</span>
+              </th>
+              <th className="w-2/5 md:w-1/3 max-sm:hidden">Abfrage</th>
+              <th className="w-1/5 max-md:hidden">Zusatz</th>
+              <th>
+                <div className="w-7" />
+              </th>
+            </tr>
+          )}
         </thead>
         <tbody>
           {indexedItems.map((item) => (
@@ -70,7 +96,7 @@ export const ItemsTable: FC<Props> = ({
                 <Edit onClick={() => setShowDetail(item)} />
               </td>
               <td>
-                <span className="text-xs text-gray-60">{item.index}</span>
+                <span className="text-gray-60">{item.index}</span>
               </td>
 
               <td className="max-w-[calc(100vw-120px)] overflow-hidden break-words">
@@ -83,7 +109,18 @@ export const ItemsTable: FC<Props> = ({
               <td className="text-gray-50 max-sm:hidden">{item.prompt}</td>
               <td className="text-gray-50 max-md:hidden">{item.promptAddition}</td>
 
-              <td className="leading-3">
+              {showStats && (
+                <>
+                  <td>
+                    <Mastery progress={item.progress} />
+                  </td>
+                  <td>
+                    <Schedule progress={item.progress} />
+                  </td>
+                </>
+              )}
+
+              <td className="leading-3 text-right">
                 {item.image && (
                   <Image imgSrc={item.image.urls.thumb} onClick={() => setShowImagePicker(item)} />
                 )}
@@ -152,3 +189,92 @@ const Image = ({ onClick, imgSrc }: { onClick: () => void; imgSrc: string }) => 
     </div>
   </button>
 );
+
+const Schedule: FC<{ progress: LearnItemProgress }> = ({
+  progress: { due, updated, timesCorrect, timesWrong, stage },
+}) => {
+  const isNew = timesCorrect === 0 && timesWrong === 0;
+  const daysSinceLastLearnt = isNew ? null : dayjs().diff(updated, 'days', true);
+  const daysUntilDue = Math.max(dayjs(due).diff(dayjs(), 'days', true), 0);
+  const lastCorrect = stage > 1;
+
+  return (
+    <div className="relative w-16 h-6">
+      {/* timeline */}
+      <span
+        className="absolute w-full h-px bg-gray-75 my-3"
+        style={{
+          maskImage:
+            'linear-gradient(to right, transparent 0%, black 10%, black 90%, transparent 100%)',
+        }}
+      />
+      {/* now */}
+      <span className="absolute left-8 inset-y-2 w-px h-2 bg-gray-75 " />
+
+      {/* last */}
+      {typeof daysSinceLastLearnt === 'number' && (
+        <span
+          className={classNames(
+            'absolute size-2 inset-y-2 rounded-full',
+            lastCorrect ? 'bg-primary-150' : 'bg-negative-200',
+          )}
+          style={{ left: 30 - daysToTimelineNum(daysSinceLastLearnt) }}
+          title={`Zuletzt abgefragt: ${dayjs(updated).fromNow()} (${lastCorrect ? 'richtige Antwort' : 'falsche Antwort'})`}
+        />
+      )}
+      {/* next */}
+      <span
+        className={classNames(
+          'absolute size-2 inset-y-2 rounded-full',
+          daysUntilDue === 0 ? 'border-2 border-gray-50 bg-white' : 'bg-gray-60',
+        )}
+        style={{ left: 30 + daysToTimelineNum(daysUntilDue) }}
+        title={`${isNew ? 'Erstmals fällig' : 'Fällig'}: ${dayjs().to(due)}`}
+      />
+    </div>
+  );
+};
+
+// returns 0–30 [px]
+const daysToTimelineNum = (days: number) => Math.min(Math.log1p(days), 6) * 5;
+
+const Mastery: FC<{ progress: LearnItemProgress }> = ({
+  progress: { timesCorrect, timesWrong, stage, easiness, due },
+}) => {
+  // factors (0–1)
+  const correctnessFactor = timesCorrect ? timesCorrect / (timesCorrect + timesWrong) : 0;
+  const stageFactor = (stage - 1) / 3;
+  const easinessFactor = (easiness - 1.3) / 1.2;
+
+  // bonuses (0–0.1)
+  const dueBonus = Math.abs(dayjs().diff(due, 'days', true)) / 3000; // 1 month ≈ 0.01
+  const correctnessBonus =
+    timesCorrect > 20 ? 0.1 : correctnessFactor / (timesCorrect > 10 ? 10 : 20);
+
+  const mastery = Math.min(
+    dueBonus + correctnessBonus + stageFactor * ((correctnessFactor + 2 * easinessFactor) / 3),
+    1,
+  );
+  const masteryAmpel = Math.floor(mastery * 3);
+
+  return (
+    <div className="flex gap-2 items-center">
+      {mastery === 1 ? (
+        <IconItemEditSaved className="size-4 text-primary-150" />
+      ) : (
+        <span className="relative size-4 border-4 rounded-full border-gray-85">
+          <span
+            className={classNames(
+              'absolute size-4 border-4 rounded-full -top-1 -left-1',
+              'border-gray-35',
+            )}
+            style={{
+              maskImage: `conic-gradient(#000 ${18 * Math.floor(20 * mastery)}deg, transparent 0)`,
+            }}
+          />
+        </span>
+      )}
+      {percent(mastery)}
+    </div>
+  );
+};

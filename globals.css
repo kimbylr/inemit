@@ -160,5 +160,5 @@ th {
 }
 th,
 td {
-  @apply pr-3 last:pr-0 py-1 align-top text-xs+;
+  @apply pr-3 last:pr-0 pt-1.5 pb-1 align-top text-xs;
 }

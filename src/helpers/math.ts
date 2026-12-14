@@ -1,4 +1,5 @@
-export const percent = (total: number, part: number) => `${((part / total) * 100).toFixed(0)}%`;
+export const percent = (part: number, total = 1, fallback = '') =>
+  total === 0 ? fallback : `${((part / total) * 100).toFixed(0)}%`;
 
 export const sum = (acc: number, cur: number): number => acc + cur;
 

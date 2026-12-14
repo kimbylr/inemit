@@ -63,7 +63,7 @@ export type MappedList<Options extends IncludeListOptions> = {
   repeat?: boolean;
   itemsCount: number;
   progress: Options['progress'] extends true ? ReturnType<typeof getProgressSummary> : undefined;
-  items: Options['items'] extends true ? ReturnType<typeof mapItem>[] : undefined;
+  items: Options['items'] extends true ? LearnItemWithProgress[] : undefined;
   flaggedItems: Options['flaggedItems'] extends true ? ReturnType<typeof mapItem>[] : undefined;
   lastLearnt: Options['lastLearnt'] extends true ? Date : undefined;
 };

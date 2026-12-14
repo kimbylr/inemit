@@ -1,7 +1,6 @@
 'use client';
 
 import { ItemsTable } from '@/components/items-table';
-import { EditableItemsList } from '@/compositions/editable-items-list';
 import { ImportPopup } from '@/compositions/import-popup';
 import { Button } from '@/elements/button';
 import { Checkbox } from '@/elements/checkbox';
@@ -20,8 +19,7 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
   const [showImport, setShowImport] = useState(false);
   const [search, setSearch] = useState('');
   const [showDoublets, setShowDoublets] = useState(false);
-
-  const flaggedItems = list.items.filter(({ flagged }) => flagged);
+  const [showStats, setShowStats] = useState(false);
 
   const [isSticky, setIsSticky] = useState(false);
   useEffect(() => {
@@ -41,7 +39,7 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
         </strong>
         .
       </p>
-      <div className="mb-8 flex gap-4">
+      <section className="mb-8 flex gap-4">
         <Button onClick={() => setShowImport(true)}>
           <IconImport className="h-4 w-4" /> Importieren …
         </Button>
@@ -55,33 +53,19 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
             }}
           />
         )}
-      </div>
+      </section>
       <Explainer />
 
-      {flaggedItems.length > 0 && (
-        <section className="mt-12">
-          <h2 className="flex gap-3 items-center">Markiert</h2>
-          <EditableItemsList listId={list.id} canAdd={false} items={flaggedItems} />
-        </section>
-      )}
-
-      <section className="mt-12">
-        <h2>Hinzufügen</h2>
-        <EditableItemsList listId={list.id} />
-      </section>
-
-      <section>
-        <h2 className="relative top-8 border-b-4 border-dotted border-gray-85 mb-10">Alle</h2>
-
+      <section className={showStats ? 'lg:-mx-24 xl:-mx-48' : ''}>
         <div
           id="sticky-search-container"
           className={classNames(
-            'sticky top-2 xs:top-0 mt-8 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
+            'sticky top-2 xs:top-0 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
             isSticky &&
               'max-xs:bg-white/60 max-xs:-mx-[17px] max-xs:px-4 max-xs:rounded-full max-xs:flex max-xs:items-center max-xs:backdrop-blur-lg max-xs:border max-xs:border-gray-85',
           )}
         >
-          <div className="flex gap-4 items-center">
+          <div className="flex gap-4 items-center h-8">
             <TextField
               small
               value={search}
@@ -95,6 +79,11 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
             <Checkbox checked={showDoublets} onCheck={() => setShowDoublets((s) => !s)}>
               Doppelte<span className="max-sm:hidden"> anzeigen</span>
             </Checkbox>
+            <div className="max-lg:hidden">
+              <Checkbox checked={showStats} onCheck={() => setShowStats((s) => !s)}>
+                Statistik
+              </Checkbox>
+            </div>
             {isSticky && (
               <>
                 <div className="grow" />
@@ -113,6 +102,7 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
             items={list.items}
             listId={list.id}
             filterBy={{ doublets: showDoublets, search }}
+            showStats={showStats}
           />
         </section>
       </section>

@@ -51,17 +51,17 @@ export const Statistics: FC<Props> = ({ itemsPerStage, perDay, firstItemDate }) 
         </strong>
         .{' '}
         <strong className="text-primary-150">
-          {formatLargeNumber(totalTriesCorrect)} Mal ({percent(totalTries, totalTriesCorrect)})
+          {formatLargeNumber(totalTriesCorrect)} Mal ({percent(totalTriesCorrect, totalTries)})
         </strong>{' '}
         hast du richtig geantwortet,{' '}
         <strong className="text-negative-150">
-          {formatLargeNumber(totalTriesWrong)} Mal ({percent(totalTries, totalTriesWrong)})
+          {formatLargeNumber(totalTriesWrong)} Mal ({percent(totalTriesWrong, totalTries)})
         </strong>{' '}
         falsch.
       </p>
       <p className="mt-[1em]">
         <strong className="bg-[repeating-linear-gradient(-40deg,#0E7054,#0E7054_2px,#00A878_2px,#00A878_6px)] bg-clip-text text-transparent">
-          {masteredCount} Vokabeln ({percent(totalCount, masteredCount)})
+          {masteredCount} Vokabeln ({percent(masteredCount, totalCount)})
         </strong>{' '}
         beherrschst du so gut, dass sie seltener als einmal pro Jahr abgefragt werden 💪
       </p>

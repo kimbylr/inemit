@@ -1,6 +1,6 @@
 'use client';
 
-import { IconEdit } from '@/elements/icons/edit';
+import { IconList } from '@/elements/icons/list';
 import { IconLogo } from '@/elements/icons/logo';
 import { IconSettings } from '@/elements/icons/settings';
 import { IconStats } from '@/elements/icons/stats';
@@ -18,7 +18,7 @@ type Tab = {
 
 const TABS: Tab[] = [
   { name: 'Übersicht', path: '', icon: <IconStats className="size-5" /> },
-  { name: 'Bearbeiten', path: `edit`, icon: <IconEdit className="size-[18px]" /> },
+  { name: 'Vokabelliste', path: 'edit', icon: <IconList className="size-[18px]" /> },
   { name: 'Einstellungen', path: 'settings', icon: <IconSettings className="size-5" /> },
   { name: 'Lernen', path: 'learn', icon: <IconLogo className="size-6" />, highlight: true },
 ];
@@ -30,12 +30,6 @@ export const ListActions: FC<{ slug: string; small?: boolean }> = ({ slug, small
 
   const { push } = useRouter();
   useKey('Enter', (e) => !isModalOpen() && e.metaKey && push(`${baseUrl}/learn`));
-  useKey('e', (e) => {
-    !isModalOpen() &&
-      !(e.target instanceof HTMLInputElement) &&
-      currentPath !== 'edit' &&
-      push(`${baseUrl}/edit`);
-  });
 
   return (
     <nav className="pointer-events-none">
