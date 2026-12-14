@@ -1,3 +1,15 @@
+# [2.18.0](https://github.com/kimbylr/inemit/compare/v2.17.3...v2.18.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* Simplify state handling in FlagButton ([b508dd5](https://github.com/kimbylr/inemit/commit/b508dd532389c871531328fa8d41d215525cdc4d))
+
+
+### Features
+
+* Clean up learn item list and add statistics ([83420ea](https://github.com/kimbylr/inemit/commit/83420ea8d755ed9aab060a124fb3a79dc96b9486))
+
 ## [2.17.3](https://github.com/kimbylr/inemit/compare/v2.17.2...v2.17.3) (2026-12-12)
 
 
