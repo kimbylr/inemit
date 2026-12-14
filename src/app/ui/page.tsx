@@ -3,6 +3,7 @@ import { Button } from '@/elements/button';
 import { Checkbox } from '@/elements/checkbox';
 import { Hint } from '@/elements/hint';
 import { RadioButton } from '@/elements/radio-button';
+import { SimpleButton } from '@/elements/simple-button';
 import { Spinner } from '@/elements/spinner';
 import { Switch } from '@/elements/switch';
 import { TextField } from '@/elements/text-field';
@@ -26,6 +27,7 @@ const Page = async () => {
         <Button>button</Button>
         <Button caution>caution button</Button>
         <Button small>small button</Button>
+        <SimpleButton>simple button</SimpleButton>
       </Section>
       <Section title="Text Field">
         <div>

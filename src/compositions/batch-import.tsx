@@ -6,8 +6,8 @@ import { isTruthy } from '@/helpers/is-truthy';
 import { LearnItem } from '@/types/types';
 import React, { FC, useState } from 'react';
 
-const PLACEHOLDER = `to learn		lernen
-to know		wissen
+const PLACEHOLDER = `(to) learn		lernen
+(to) know		wissen
 language		Sprache
 …					…`;
 
@@ -61,7 +61,8 @@ export const BatchImport: FC<Props> = ({ listId, onBatchImportDone }) => {
           onChange={(e) => setText(e.target.value)}
           placeholder={PLACEHOLDER.replaceAll('\n', ' '.repeat(99))} // ohai Safari
           disabled={disabled}
-          rows={10}
+          rows={8}
+          className="leading-snug"
         />
       </div>
       <div className="flex justify-between flex-col items-end">

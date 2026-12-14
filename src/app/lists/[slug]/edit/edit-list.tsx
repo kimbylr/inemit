@@ -1,22 +1,14 @@
 'use client';
 
 import { ItemsTable } from '@/components/items-table';
-import { ImportPopup } from '@/compositions/import-popup';
-import { Button } from '@/elements/button';
 import { Checkbox } from '@/elements/checkbox';
-import { IconImport } from '@/elements/icons/import';
-import { LinkButton } from '@/elements/link-button';
 import { TextField } from '@/elements/text-field';
 import { classNames } from '@/helpers/class-names';
 import { List } from '@/types/types';
-import { useRouter } from 'next/navigation';
 import { FC, useEffect, useState } from 'react';
 import { ListActions } from '../list-actions';
 
 export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> }> = ({ list }) => {
-  const { refresh } = useRouter();
-
-  const [showImport, setShowImport] = useState(false);
   const [search, setSearch] = useState('');
   const [showDoublets, setShowDoublets] = useState(false);
   const [showStats, setShowStats] = useState(false);
@@ -39,22 +31,6 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
         </strong>
         .
       </p>
-      <section className="mb-8 flex gap-4">
-        <Button onClick={() => setShowImport(true)}>
-          <IconImport className="h-4 w-4" /> Importieren …
-        </Button>
-        {showImport && (
-          <ImportPopup
-            listId={list.id}
-            onClose={() => setShowImport(false)}
-            onItemsAdded={() => {
-              refresh();
-              setShowImport(false);
-            }}
-          />
-        )}
-      </section>
-      <Explainer />
 
       <section className={showStats ? 'lg:-mx-24 xl:-mx-48' : ''}>
         <div
@@ -106,41 +82,6 @@ export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> 
           />
         </section>
       </section>
-    </>
-  );
-};
-
-const Explainer = () => {
-  const [expanded, setExpanded] = useState(false);
-
-  return (
-    <>
-      <p className="mb-4 text-xs leading-relaxed">
-        <strong>Denk dran:</strong> Vokabelpaare selbst erfassen ist sinnvoll investierte Zeit!{' '}
-        {expanded ? (
-          'Das Ausdenken einer Aufgabe verankert das Wort ein erstes Mal. Und es verhindert, dass du Lernzeit mit Wörtern vergeudest, die du schon beherrschst.'
-        ) : (
-          <LinkButton onClick={() => setExpanded(true)}>Wieso?</LinkButton>
-        )}
-      </p>
-      {expanded && (
-        <>
-          <p className="text-xs">Einige Tipps für den grössten Lerneffekt:</p>
-          <ul className="actual-list mb-8">
-            <li>
-              <strong>Kontext</strong>: Am besten funktionieren Aufgaben, die das Lernmaterial in
-              einen Kontext stellen, also z.B. in einem Satz oder Ausdruck verwenden.
-            </li>
-            <li>
-              <strong>Bilder</strong> unterstützen den immersiven Effekt.
-            </li>
-            <li>
-              <strong>Synonyme</strong> haben den Vorteil, dass die Verknüpfungen <em>innerhalb</em>{' '}
-              der Lernsprache verstärkt werden (und nicht zu deiner Muttersprache).
-            </li>
-          </ul>
-        </>
-      )}
     </>
   );
 };
