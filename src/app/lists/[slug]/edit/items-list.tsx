@@ -1,14 +1,16 @@
 'use client';
 
-import { ItemsTable } from '@/components/items-table';
 import { Checkbox } from '@/elements/checkbox';
 import { TextField } from '@/elements/text-field';
 import { classNames } from '@/helpers/class-names';
 import { List } from '@/types/types';
 import { FC, useEffect, useState } from 'react';
 import { ListActions } from '../list-actions';
+import { ItemsTable } from './items-table';
 
-export const EditList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> }> = ({ list }) => {
+export const ItemsList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'> }> = ({
+  list,
+}) => {
   const [search, setSearch] = useState('');
   const [showDoublets, setShowDoublets] = useState(false);
   const [showStats, setShowStats] = useState(false);

@@ -10,11 +10,11 @@ import { onChooseImg } from '@/helpers/unsplash';
 import { LearnItem, LearnItemProgress, LearnItemWithProgress, UnsplashImage } from '@/types/types';
 import dayjs from 'dayjs';
 import { FC, useState } from 'react';
-import { ImagePicker } from './image-picker';
 
 import { IconItemEditSaved } from '@/elements/icons/item-edit-saved';
 import 'dayjs/locale/de';
 import relativeTime from 'dayjs/plugin/relativeTime';
+import { ImagePicker } from '@/components/image-picker';
 dayjs.extend(relativeTime);
 dayjs.locale('de');
 
@@ -246,8 +246,8 @@ const Mastery: FC<{ progress: LearnItemProgress }> = ({
   const stageFactor = (stage - 1) / 3;
   const easinessFactor = (easiness - 1.3) / 1.2;
 
-  // bonuses (0–0.1)
-  const dueBonus = clamp(dayjs().diff(due, 'days', true), 0, 0.1) / 3000; // 1 month ≈ 0.01
+  // bonuses (0–0.1/0.2)
+  const dueBonus = clamp(dayjs().diff(due, 'days', true), 0, 0.2) / 3000; // 1 month ≈ 0.01
   const correctnessBonus =
     timesCorrect > 20 ? 0.1 : correctnessFactor / (timesCorrect > 10 ? 10 : 20);
 

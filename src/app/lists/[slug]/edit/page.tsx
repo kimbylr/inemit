@@ -1,7 +1,7 @@
 import { getListToEdit } from '@/db/actions';
 import { notFound } from 'next/navigation';
 import { FC } from 'react';
-import { EditList } from './edit-list';
+import { ItemsList } from './items-list';
 
 type Props = {
   params?: Promise<{ slug?: string }>;
@@ -15,7 +15,7 @@ const EditListPage: FC<Props> = async ({ params }) => {
     notFound();
   }
 
-  return <EditList list={list} />;
+  return <ItemsList list={list} />;
 };
 
 export default EditListPage;
