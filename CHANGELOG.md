@@ -1,3 +1,15 @@
+# [2.19.0](https://github.com/kimbylr/inemit/compare/v2.18.1...v2.19.0) (2026-12-14)
+
+
+### Bug Fixes
+
+* Improve mastery formula ([05cdd56](https://github.com/kimbylr/inemit/commit/05cdd5627796ab4b3e2cbfe44f0a82b58f3331d0))
+
+
+### Features
+
+* Move import and explainer to overview ([25a185f](https://github.com/kimbylr/inemit/commit/25a185fb82665d6b63d645a85a2203f25e600daa))
+
 ## [2.18.1](https://github.com/kimbylr/inemit/compare/v2.18.0...v2.18.1) (2026-12-14)
 
 
