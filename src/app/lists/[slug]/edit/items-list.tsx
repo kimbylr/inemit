@@ -34,13 +34,13 @@ export const ItemsList: FC<{ list: List<'flaggedItems' | 'lastLearnt' | 'items'>
         .
       </p>
 
-      <section className={showStats ? 'lg:-mx-24 xl:-mx-48' : ''}>
+      <section className={classNames(showStats && 'lg:-mx-24 xl:-mx-48')}>
         <div
           id="sticky-search-container"
           className={classNames(
-            'sticky top-2 xs:top-0 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
+            'top-2 xs:top-0 px-2 py-3 -mx-2 z-30 bg-gray-95 h-14 transition-all',
             isSticky &&
-              'max-xs:bg-white/60 max-xs:-mx-[17px] max-xs:px-4 max-xs:rounded-full max-xs:flex max-xs:items-center max-xs:backdrop-blur-lg max-xs:border max-xs:border-gray-85',
+              'sticky max-xs:bg-white/60 max-xs:-mx-[17px] max-xs:px-4 max-xs:rounded-full max-xs:flex max-xs:items-center max-xs:backdrop-blur-lg max-xs:border max-xs:border-gray-85',
           )}
         >
           <div className="flex gap-4 items-center h-8">
