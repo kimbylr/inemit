@@ -153,7 +153,7 @@ export const EditableItem: FC<Props> = ({
               flagged={savedItem.flagged}
               listId={listId}
               itemId={item.id}
-              key={item.id}
+              key={item.id + savedItem.flagged}
               onFlagged={(flagged) => setSavedItem((item) => ({ ...item, flagged }))}
             />
           ) : (
