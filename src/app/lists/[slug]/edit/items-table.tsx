@@ -254,10 +254,11 @@ const Mastery: FC<{ progress: LearnItemProgress }> = ({
   const mastery = clamp(
     dueBonus + correctnessBonus + stageFactor * ((correctnessFactor + 2 * easinessFactor) / 3),
   );
+  const formatted = percent(mastery);
 
   return (
     <div className="flex gap-2 items-center">
-      {mastery === 1 ? (
+      {formatted === '100%' ? (
         <IconItemEditSaved className="size-4 text-primary-150" />
       ) : (
         <span className="relative size-4 border-4 rounded-full border-gray-85">
@@ -272,7 +273,7 @@ const Mastery: FC<{ progress: LearnItemProgress }> = ({
           />
         </span>
       )}
-      {percent(mastery)}
+      {formatted}
     </div>
   );
 };
