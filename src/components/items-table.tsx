@@ -5,7 +5,7 @@ import { editItem } from '@/db/actions';
 import { IconEdit } from '@/elements/icons/edit';
 import { classNames } from '@/helpers/class-names';
 import { markDoublets } from '@/helpers/mark-doublets';
-import { percent } from '@/helpers/math';
+import { percent, clamp } from '@/helpers/math';
 import { onChooseImg } from '@/helpers/unsplash';
 import { LearnItem, LearnItemProgress, LearnItemWithProgress, UnsplashImage } from '@/types/types';
 import dayjs from 'dayjs';
@@ -247,15 +247,13 @@ const Mastery: FC<{ progress: LearnItemProgress }> = ({
   const easinessFactor = (easiness - 1.3) / 1.2;
 
   // bonuses (0–0.1)
-  const dueBonus = Math.abs(dayjs().diff(due, 'days', true)) / 3000; // 1 month ≈ 0.01
+  const dueBonus = clamp(dayjs().diff(due, 'days', true), 0, 0.1) / 3000; // 1 month ≈ 0.01
   const correctnessBonus =
     timesCorrect > 20 ? 0.1 : correctnessFactor / (timesCorrect > 10 ? 10 : 20);
 
-  const mastery = Math.min(
+  const mastery = clamp(
     dueBonus + correctnessBonus + stageFactor * ((correctnessFactor + 2 * easinessFactor) / 3),
-    1,
   );
-  const masteryAmpel = Math.floor(mastery * 3);
 
   return (
     <div className="flex gap-2 items-center">
