@@ -1,3 +1,10 @@
+## [2.19.3](https://github.com/kimbylr/inemit/compare/v2.19.2...v2.19.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* More bonus when long until due ([65bb87e](https://github.com/kimbylr/inemit/commit/65bb87ee056cb3977fa8b76ba3d3f73b67153f07))
+
 ## [2.19.2](https://github.com/kimbylr/inemit/compare/v2.19.1...v2.19.2) (2026-12-14)
 
 
