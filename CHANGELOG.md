@@ -1,3 +1,10 @@
+## [2.19.4](https://github.com/kimbylr/inemit/compare/v2.19.3...v2.19.4) (2026-12-14)
+
+
+### Bug Fixes
+
+* Action menu collision with sticky table actions ([a50ca72](https://github.com/kimbylr/inemit/commit/a50ca727f3deec5a11f55a6e4f5b7c5a444c1104))
+
 ## [2.19.3](https://github.com/kimbylr/inemit/compare/v2.19.2...v2.19.3) (2026-12-14)
 
 
