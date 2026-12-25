@@ -1,3 +1,10 @@
+## [2.19.9](https://github.com/kimbylr/inemit/compare/v2.19.8...v2.19.9) (2026-12-25)
+
+
+### Bug Fixes
+
+* Header layout ([e7ed572](https://github.com/kimbylr/inemit/commit/e7ed5728991b6e1bf0fa28e9d1411df3cf0d8307))
+
 ## [2.19.8](https://github.com/kimbylr/inemit/compare/v2.19.7...v2.19.8) (2026-12-25)
 
 
