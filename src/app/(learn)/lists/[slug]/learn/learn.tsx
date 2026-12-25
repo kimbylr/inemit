@@ -124,10 +124,7 @@ export const Learn: FC<{ list: List<'items'> }> = ({ list }) => {
 
   return (
     <>
-      <header
-        className="flex justify-between items-center gap-3"
-        style={{ paddingTop: 'env(safe-area-inset-top)' }}
-      >
+      <header className="flex justify-between items-center gap-3">
         <span className="relative -left-1 shrink-0">
           <FlagButton
             flagged={flagged}

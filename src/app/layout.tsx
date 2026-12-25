@@ -182,6 +182,7 @@ export const viewport = {
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
   <Auth0Provider>
     <html lang="de" className={workSans.variable}>
+      <div className="bg-primary-100" style={{ paddingTop: 'env(safe-area-inset-top)' }} />
       <body className="min-h-screen bg-gray-98">{children}</body>
       <Script
         data-goatcounter="https://inemit.goatcounter.com/count"

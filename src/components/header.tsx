@@ -2,28 +2,31 @@
 
 import { Menu } from '@/components/menu';
 import { IconLogo } from '@/elements/icons/logo';
+import { classNames } from '@/helpers/class-names';
 import { List } from '@/types/types';
 import Link from 'next/link';
 import { FC } from 'react';
 
 export const Header: FC<{ lists: List[] }> = ({ lists }) => (
   <header
-    className="w-full bg-gradient-to-b from-primary-100 to-primary-150 select-none flex justify-center shadow-[0_5px_15px_#00000066]"
-    style={{ padding: 'max(env(safe-area-inset-top), 0.5rem) 0 0.5rem' }}
+    className={classNames(
+      'bg-gradient-to-b from-primary-100 to-primary-150 shadow-[0_5px_15px_#00000066] [clip-path:inset(0_0_-100vmax_0)]',
+      'w-full select-none flex justify-between gap-4 px-6 py-2',
+    )}
   >
-    <div className="absolute top-4 left-4 text-gray-98 sm:hidden">
-      <IconLogo className="w-10" />
+    <div className="text-gray-98 size-12">
+      <IconLogo className="w-10 sm:hidden" />
     </div>
 
     <Link
       href="/"
-      className="text-gray-98 leading-none my-1 flex justify-center focus-primary rounded"
+      className="text-gray-98 leading-none mt-1 flex justify-center focus-primary rounded"
     >
       <IconLogo className="w-10 hidden sm:block" />
       <span className="font-massive text-xxl sm:ml-4">inemit!</span>
     </Link>
 
-    <div className="absolute top-4 right-4 z-50">
+    <div className="z-50 relative left-4 size-12 flex items-center justify-center">
       <Menu lists={lists} />
     </div>
   </header>

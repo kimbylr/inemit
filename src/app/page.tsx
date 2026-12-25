@@ -3,11 +3,15 @@ import { LOGIN_ROUTE, User } from '@/elements/user';
 import Link from 'next/link';
 
 const LOGIN_BUTTON_STYLE =
-  'text-gray-25 font-bold text-xs+ -m-4 xs:m-0 bg-primary-25 xs:bg-gray-85 px-4 py-4 xs:py-2 block animate-slide-in xs:rounded-lg shadow-[0_0_12px_#333] focus-white';
+  'text-gray-25 font-bold text-xs+ -m-4 xs:m-0 bg-primary-25 xs:bg-gray-85 px-4 py-4 xs:py-2 block animate-slide-in xs:rounded-lg shadow-[0_12px_12px_-12px_#333] focus-white';
 
 const Page = () => (
   <>
-    <nav className="fixed top-4 right-4 z-10 left-4 text-center xs:left-auto">
+    <div className="fixed" style={{ paddingTop: 'env(safe-area-inset-top)' }} />
+    <nav
+      className="fixed top-4 right-4 z-10 left-4 text-center xs:left-auto"
+      style={{ paddingTop: 'env(safe-area-inset-top)' }}
+    >
       <User
         loggedOutComponent={
           <a href={LOGIN_ROUTE} className={LOGIN_BUTTON_STYLE}>

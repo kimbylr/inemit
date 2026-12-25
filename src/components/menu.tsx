@@ -29,11 +29,11 @@ export const Menu: FC<{ lists: List<'lastLearnt' | 'progress'>[] }> = ({ lists }
   return (
     <div ref={ref}>
       <button
-        className="h-12 w-12 absolute -top-2 -right-2 p-2 focus:outline-none group"
+        className="size-12 focus:outline-none group flex items-center justify-center"
         onClick={() => setOpen((o) => !o)}
         ref={buttonRef}
       >
-        <div className="border-2 border-transparent group-focus-visible:border-primary-25 group-focus-visible:group-hover:border-white h-8 w-8 rounded-lg relative">
+        <div className="border-2 border-transparent group-focus-visible:border-primary-25 group-focus-visible:group-hover:border-white size-8 rounded-lg relative">
           <span className="absolute w-4 h-0.5 rounded bg-primary-25 group-hover:bg-white top-[8px] left-1.5" />
           <span className="absolute w-4 h-0.5 rounded bg-primary-25 group-hover:bg-white top-[13px] left-1.5" />
           <span className="absolute w-4 h-0.5 rounded bg-primary-25 group-hover:bg-white top-[18px] left-1.5" />
