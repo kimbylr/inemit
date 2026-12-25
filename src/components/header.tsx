@@ -10,7 +10,9 @@ import { FC } from 'react';
 export const Header: FC<{ lists: List[] }> = ({ lists }) => (
   <header
     className={classNames(
-      'bg-gradient-to-b from-primary-100 to-primary-150 shadow-[0_5px_15px_#00000066] [clip-path:inset(0_0_-100vmax_0)]',
+      'bg-gradient-to-b from-primary-100 to-primary-150',
+      // shadow only downwards => clip, but that opens stacking context => z-index
+      'shadow-[0_5px_15px_#00000066] [clip-path:inset(0_0_-100vmax_0)] relative z-10',
       'w-full select-none flex justify-between gap-4 px-6 py-2',
     )}
   >

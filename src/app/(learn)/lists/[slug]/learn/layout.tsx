@@ -7,10 +7,7 @@ const Layout: FC<{ children: ReactNode }> = ({ children }) => {
   const height = useHeight();
 
   return (
-    <div
-      className="w-[100vw] overflow-hidden fixed bg-gray-98 p-4"
-      style={{ height: height + 'px' }}
-    >
+    <div className="w-[100vw] overflow-hidden fixed p-4" style={{ height: height + 'px' }}>
       {children}
     </div>
   );
