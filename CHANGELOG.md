@@ -1,3 +1,10 @@
+## [2.19.5](https://github.com/kimbylr/inemit/compare/v2.19.4...v2.19.5) (2026-12-25)
+
+
+### Bug Fixes
+
+* Green header and gray body ([97d5e70](https://github.com/kimbylr/inemit/commit/97d5e70b193c9a4797d16fcffe72e811c24aa333))
+
 ## [2.19.4](https://github.com/kimbylr/inemit/compare/v2.19.3...v2.19.4) (2026-12-14)
 
 
