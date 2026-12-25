@@ -1,3 +1,10 @@
+## [2.19.8](https://github.com/kimbylr/inemit/compare/v2.19.7...v2.19.8) (2026-12-25)
+
+
+### Bug Fixes
+
+* Header ([471e835](https://github.com/kimbylr/inemit/commit/471e83549e1aa6a0ed1c417b72a769d8c072e668))
+
 ## [2.19.7](https://github.com/kimbylr/inemit/compare/v2.19.6...v2.19.7) (2026-12-25)
 
 
