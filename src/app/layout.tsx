@@ -175,10 +175,18 @@ export const metadata = {
   },
 };
 
+export const viewport = {
+  viewportFit: 'cover',
+};
+
 const RootLayout: FC<{ children: ReactNode }> = ({ children }) => (
   <Auth0Provider>
     <html lang="de" className={workSans.variable}>
-      <body className="min-h-screen bg-gray-95">{children}</body>
+      <div
+        aria-hidden
+        className="fixed inset-x-0 top-0 h-[env(safe-area-inset-top)] bg-primary-100"
+      />
+      <body className="min-h-screen bg-gray-98">{children}</body>
       <Script
         data-goatcounter="https://inemit.goatcounter.com/count"
         src="//gc.zgo.at/count.js"
